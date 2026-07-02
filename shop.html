@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — wild elegance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* Stessi token della home.html — vedi commenti in quel file
+     per la logica del sistema colore/tipografia/firma. */
+  :root{
+    --ink:#0B0A08;
+    --ivory:#F4EEE3;
+    --ivory-2:#FAF7F1;
+    --gold:#B08D46;
+    --gold-soft:#D9C39A;
+    --umber:#4A3324;
+    --ease: cubic-bezier(.22,.68,.14,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Cormorant Garamond', serif;font-weight:400;letter-spacing:.01em;}
+
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  .sillage{
+    display:block;
+    width:64px;height:1px;
+    background:var(--gold);
+    margin:20px auto;
+    transform:scaleX(0);
+    transition:transform 1.1s var(--ease);
+  }
+  .in-view .sillage{transform:scaleX(1);}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .9s var(--ease), transform .9s var(--ease);
+  }
+  .in-view.reveal{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+
+  /* ---------------- NAVBAR ---------------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 5vw;
+    background:rgba(11,10,8,.94);
+    backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px rgba(0,0,0,.12);
+  }
+  .logo-mark{
+    height:34px;
+    /* Stesso logo bianco usato in home.html: assets/logo.png */
+    transition:transform .5s var(--ease);
+  }
+  .logo-mark:hover{transform:scale(1.04);}
+
+  nav.links{display:flex;gap:46px;}
+  nav.links a{
+    position:relative;
+    font-size:.78rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:#fff;
+    padding-bottom:6px;
+  }
+  nav.links a.current{color:var(--gold-soft);}
+  nav.links a::after{
+    content:"";
+    position:absolute;left:0;bottom:0;
+    width:100%;height:1px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform .5s var(--ease);
+  }
+  nav.links a:hover::after{transform:scaleX(1);transform-origin:left;}
+
+  .burger{
+    display:none;flex-direction:column;gap:5px;
+    cursor:pointer;background:none;border:none;
+  }
+  .burger span{width:26px;height:1px;background:#fff;display:block;transition:.4s;}
+
+  @media (max-width:760px){
+    nav.links{
+      position:fixed;top:0;right:0;height:100vh;
+      width:min(78vw, 320px);
+      background:rgba(11,10,8,.98);
+      backdrop-filter:blur(10px);
+      flex-direction:column;
+      align-items:flex-start;justify-content:center;
+      gap:34px;padding:0 46px;
+      transform:translateX(100%);
+      transition:transform .55s var(--ease);
+    }
+    nav.links.open{transform:translateX(0);}
+    .burger{display:flex;}
+  }
+
+  /* ---------------- INTESTAZIONE PAGINA ---------------- */
+  .page-banner{
+    padding:220px 6vw 100px;
+    text-align:center;
+    position:relative;
+  }
+  .page-banner h1{
+    font-size:clamp(2.4rem, 5vw, 4rem);
+    font-style:italic;
+    margin:10px 0 0;
+  }
+  .page-banner p.sub{
+    max-width:520px;
+    margin:22px auto 0;
+    font-size:.95rem;
+    line-height:1.9;
+    color:var(--umber);
+    letter-spacing:.02em;
+  }
+
+  /* ---------------- GRIGLIA PRODOTTI ---------------- */
+  .shop-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:52px 40px;
+    padding:0 6vw 140px;
+    max-width:1400px;
+    margin:0 auto;
+  }
+
+  .product-card{
+    display:flex;
+    flex-direction:column;
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+  }
+
+  .product-card .img-wrap{
+    position:relative;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    background:var(--ivory-2);
+    margin-bottom:22px;
+  }
+  .product-card .img-wrap img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transform:scale(1.02);
+    transition:transform 1s var(--ease);
+    /* Sostituisci con l'immagine del prodotto: assets/products/xx.jpg */
+  }
+  .product-card:hover .img-wrap img{transform:scale(1.08);}
+
+  .product-card .img-wrap::after{
+    content:"";
+    position:absolute;inset:0;
+    border:1px solid transparent;
+    transition:border-color .5s var(--ease);
+  }
+  .product-card:hover .img-wrap::after{border-color:var(--gold);}
+
+  .product-card .num{
+    position:absolute;
+    top:16px;left:16px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:.9rem;
+    color:#fff;
+    background:rgba(11,10,8,.55);
+    padding:4px 12px;
+    letter-spacing:.05em;
+    z-index:1;
+  }
+
+  .product-card h3{
+    font-size:1.5rem;
+    font-style:italic;
+    margin-bottom:8px;
+  }
+
+  .product-card .desc{
+    font-size:.88rem;
+    line-height:1.75;
+    color:var(--umber);
+    margin-bottom:16px;
+    min-height:63px;
+  }
+
+  .product-card .price{
+    font-family:'Jost',sans-serif;
+    font-size:.95rem;
+    letter-spacing:.08em;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .product-card .price span{color:var(--gold);margin-right:2px;}
+
+  .btn-outline{
+    align-self:flex-start;
+    position:relative;
+    padding:13px 32px;
+    font-family:'Jost',sans-serif;
+    font-size:.7rem;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border:1px solid var(--ink);
+    overflow:hidden;
+    transition:color .5s var(--ease), border-color .5s var(--ease), letter-spacing .5s var(--ease);
+  }
+  .btn-outline::before{
+    content:"";
+    position:absolute;inset:0;
+    background:var(--gold);
+    transform:translateX(-101%);
+    transition:transform .5s var(--ease);
+    z-index:-1;
+  }
+  .btn-outline:hover{color:var(--ink);letter-spacing:.32em;border-color:var(--gold);}
+  .btn-outline:hover::before{transform:translateX(0);}
+
+  @media (max-width:1080px){
+    .shop-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:620px){
+    .shop-grid{grid-template-columns:1fr;gap:56px;}
+    .page-banner{padding:170px 8vw 70px;}
+  }
+
+  /* ---------------- FOOTER (coerente con la home) ---------------- */
+  .black-section{
+    background:var(--ink);
+    color:rgba(255,255,255,.6);
+    text-align:center;
+    padding:60px 20px;
+  }
+  .black-section img{
+    height:34px;
+    margin:0 auto 18px;
+  }
+  .black-section .fine{
+    font-size:.68rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="home.html">
+    <img class="logo-mark" src="logo bianco.png" alt="wild elegance — Torna alla home">
+  </a>
+  <nav class="links" id="navLinks">
+    <a href="shop.html" class="current">Shop</a>
+    <a href="chisiamo.html">Chi siamo</a>
+    <a href="contatti.html">Contatti</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Apri menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============= INTESTAZIONE ============= -->
+<section class="page-banner reveal">
+  <p class="eyebrow">La collezione</p>
+  <h1>UNA STORIA IN CONTINUA EVOLUZIONE</h1>
+  <span class="sillage"></span>
+  <p class="sub">Ogni composizione è distillata in edizione limitata nel nostro laboratorio. Scegli quella che parla di te.</p>
+</section>
+
+<!-- ============= GRIGLIA PRODOTTI ============= -->
+<section class="shop-grid" id="productGrid">
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">01</span>
+      <img src="limited edition 1.png" alt="Ombre Dorée">
+    </div>
+    <h3>WHITE PANTHERS LIMITED</h3>
+    <p class="desc">Un'eleganza glaciale, affilata e minimalista. Il contrasto perfetto tra la purezza candida del packaging maculato e un magnetismo felino sottocutaneo.</p>
+    <p class="desc">Note Olfattive: Pepe Nero, Accordi Cuoiati, Vaniglia Madagascar.</p>
+    <p class="desc">Extrait de Parfum (100ml) | Body Cream (200ml)</p>
+    <p class="price"><span>€</span>200,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">02</span>
+      <img src="limited edition 2.png" alt="Velours Noir">
+    </div>
+    <h3>EXOTIC VERT LIMITED</h3>
+    <p class="desc"> L'oscurità umida della giungla equatoriale. Un richiamo botanico, ipnotico e viscerale, racchiuso in un pattern verde smeraldo.</p>
+    <p class="desc">Note Olfattive: Vetiver Crudo, Foglie di Bambù, Note Terrose.</p>
+    <p class="desc">Extrait de Parfum (100ml) | Body Cream (200ml)</p>
+    <p class="price"><span>€</span>200,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">03</span>
+      <img src="limited edition 3.png" alt="Jasmin de Nuit">
+    </div>
+    <h3>VELVET OUD LIMITED</h3>
+    <p class="desc">L'abbraccio avvolgente di una notte d'oriente. Un contrasto materico tra la morbidezza del velluto e la profondità ancestrale del legno.</p>
+    <p class="desc">Note Olfattive:Oud del Laos, Ambra Calda, Legni Preziosi.</p>
+    <p class="desc">Extrait de Parfum (100ml) | Body Cream (200ml)</p>
+    <p class="price"><span>€</span>200,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">04</span>
+      <img src="limited edition 4.png" alt="Santal Brûlé">
+    </div>
+    <h3>GOLDEN AMBER LIMITED</h3>
+    <p class="desc">Il calore magnetico della resina e del sole al tramonto. Un'estetica tartarugata che racchiude un'essenza densa, ricca e dorata.</p>
+    <p class="desc">Note Olfattive: Ambra Grigia, Legno di Sandalo, Incenso Arabo.</p>
+    <p class="desc">Extrait de Parfum (100ml) | Body Cream (200ml)</p>
+    <p class="price"><span>€</span>200,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">05</span>
+      <img src="profumo 5.png" alt="Rose Écarlate">
+    </div>
+    <h3>EXOT VERT</h3>
+    <p class="desc">L'oscurità umida della giungla equatoriale. Un richiamo botanico, ipnotico e viscerale, racchiuso in un pattern verde smeraldo.</p>
+    <p class="desc">Note Olfattive: Vetiver Crudo, Foglie di Bambù, Note Terrose.</p>
+    <p class="price"><span>€</span>130,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">06</span>
+      <img src="profumo 6.png" alt="Cuir Blanc">
+    </div>
+    <h3>GOLDEN AMBER</h3>
+    <p class="desc">Il calore magnetico della resina e del sole al tramonto. Un'estetica tartarugata che racchiude un'essenza densa, ricca e dorata.</p>
+    <p class="desc">Note Olfattive: Ambra Grigia, Legno di Sandalo, Incenso Arabo.</p>
+    <p class="price"><span>€</span>130,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">07</span>
+      <img src="crema Exotic Vert.png" alt="Fleur de Sel">
+    </div>
+    <h3>EXOTIC VERT</h3>
+    <p class="desc">Body Cream</p>
+    <p class="desc">Un’emulsione profonda che cattura l’umidità e la ricchezza della giungla. La sua texture, fresca al primo tocco, si trasforma in un velo protettivo che rilascia note di vetiver e bambù, lasciando la pelle rigenerata e intensamente nutrita.</p>
+    <p class="price"><span>€</span>110,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">08</span>
+      <img src="crema Midnight Rebel.png" alt="Musc Impérial">
+    </div>
+    <h3>MIDNOIGHT REBEL</h3>
+    <p class="desc">Body Cream</p>
+    <p class="desc">Una crema dalla densità magnetica e dal colore misterioso. Studiata per chi cerca un’idratazione audace, la sua formula avvolge il corpo in una scia di patchouli nero e note metalliche, fondendosi con la pelle per lasciare una finitura satinata dal carattere urbano e notturno.</p>
+    <p class="price"><span>€</span>110,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">09</span>
+      <img src="crema Velvet Oud.png" alt="Épices d'Orient">
+    </div>
+    <h3>VELVET OUD</h3>
+    <p class="desc">Body Cream</p>
+    <p class="desc">L'essenza dell'opulenza tattile. La consistenza ricca e burrosa di questa crema richiama la morbidezza del velluto, infondendo nella pelle il calore ancestrale dell'Oud del Laos e dell'ambra, per un trattamento sensoriale che dura a lungo.</p>
+    <p class="price"><span>€</span>110,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">10</span>
+      <img src="crema White Panther.png" alt="Figuier Sauvage">
+    </div>
+    <h3>WHITE PANTHER</h3>
+    <p class="desc">Body Cream</p>
+    <p class="desc">Una formula vellutata e ultra-leggera, soffice come una seconda pelle. La sua texture "ghiaccio" si assorbe istantaneamente, sprigionando un magnetismo sottile di muschio e note ozoniche che lasciano il corpo rinfrescato, setoso e delicatamente profumato.</p>
+    <p class="price"><span>€</span>110,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">11</span>
+      <img src="crema Wild Elegance.png" alt="Ambre Nomade">
+    </div>
+    <h3>WILD ELEGANCE</h3>
+    <p class="desc">Body Cream</p>
+    <p class="desc">Una crema dalla struttura ricca e avvolgente, progettata per chi non scende a compromessi. La sua formula burrosa si fonde con il calore corporeo, sprigionando note speziate di pepe nero e vaniglia che persistono sulla pelle come un tatuaggio olfattivo indomito.</p>
+    <p class="price"><span>€</span>110,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+  <article class="product-card reveal">
+    <div class="img-wrap">
+      <span class="num">12</span>
+      <img src="crema Golden Amber.png" alt="Lys Sauvage">
+    </div>
+    <h3>GOLDEN AMBER</h3>
+    <p class="desc">Body Cream</p>
+    <p class="desc">Un balsamo luminoso, denso e setoso. Arricchita da pigmenti che richiamano la preziosità dell'ambra, questa crema idrata in profondità lasciando sulla pelle un velo dorato, caldo e magnetico che ne esalta la naturale luminosità.</p>
+    <p class="price"><span>€</span>110,00</p>
+    <a href="#" class="btn-outline">Shop Now</a>
+  </article>
+
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="black-section">
+  <img src="logo bianco.png" alt="wild elegance">
+  <p class="fine">© 2026 wild elegance — Tutti i diritti riservati</p>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach((entry, i)=>{
+      if(entry.isIntersecting){
+        entry.target.style.transitionDelay = (i % 3) * 0.1 + 's';
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.15});
+
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

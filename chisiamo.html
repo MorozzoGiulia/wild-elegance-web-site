@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi siamo — Velour Parfums</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* Stessi token di home.html / shop.html */
+  :root{
+    --ink:#0B0A08;
+    --ivory:#F4EEE3;
+    --ivory-2:#FAF7F1;
+    --gold:#B08D46;
+    --gold-soft:#D9C39A;
+    --umber:#4A3324;
+    --ease: cubic-bezier(.22,.68,.14,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Cormorant Garamond', serif;font-weight:400;letter-spacing:.01em;}
+
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  .sillage{
+    display:block;
+    width:64px;height:1px;
+    background:var(--gold);
+    margin:20px auto;
+    transform:scaleX(0);
+    transition:transform 1.1s var(--ease);
+  }
+  .sillage.left{margin:20px 0;transform-origin:left;}
+  .in-view .sillage{transform:scaleX(1);}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .in-view.reveal{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+
+  /* ---------------- NAVBAR ---------------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 5vw;
+    background:rgba(11,10,8,.94);
+    backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px rgba(0,0,0,.12);
+  }
+  .logo-mark{
+    height:34px;
+    transition:transform .5s var(--ease);
+  }
+  .logo-mark:hover{transform:scale(1.04);}
+
+  nav.links{display:flex;gap:46px;}
+  nav.links a{
+    position:relative;
+    font-size:.78rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:#fff;
+    padding-bottom:6px;
+  }
+  nav.links a.current{color:var(--gold-soft);}
+  nav.links a::after{
+    content:"";
+    position:absolute;left:0;bottom:0;
+    width:100%;height:1px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform .5s var(--ease);
+  }
+  nav.links a:hover::after{transform:scaleX(1);transform-origin:left;}
+
+  .burger{
+    display:none;flex-direction:column;gap:5px;
+    cursor:pointer;background:none;border:none;
+  }
+  .burger span{width:26px;height:1px;background:#fff;display:block;transition:.4s;}
+
+  @media (max-width:760px){
+    nav.links{
+      position:fixed;top:0;right:0;height:100vh;
+      width:min(78vw, 320px);
+      background:rgba(11,10,8,.98);
+      backdrop-filter:blur(10px);
+      flex-direction:column;
+      align-items:flex-start;justify-content:center;
+      gap:34px;padding:0 46px;
+      transform:translateX(100%);
+      transition:transform .55s var(--ease);
+    }
+    nav.links.open{transform:translateX(0);}
+    .burger{display:flex;}
+  }
+
+  /* ---------------- INTESTAZIONE PAGINA ---------------- */
+  .page-banner{
+    padding:220px 6vw 100px;
+    text-align:center;
+  }
+  .page-banner h1{
+    font-size:clamp(2.4rem, 5vw, 4rem);
+    font-style:italic;
+    margin:10px 0 0;
+  }
+  .page-banner p.sub{
+    max-width:560px;
+    margin:22px auto 0;
+    font-size:.95rem;
+    line-height:1.9;
+    color:var(--umber);
+    letter-spacing:.02em;
+  }
+
+  /* ---------------- SEZIONI ALTERNATE TESTO / IMMAGINE ---------------- */
+  .story{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:82vh;
+  }
+  .story.reverse .media{order:2;}
+  .story.reverse .text{order:1;}
+
+  .story .media{
+    position:relative;
+    overflow:hidden;
+    background:var(--ivory-2);
+  }
+  .story .media img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transform:scale(1.08);
+    transition:transform 1.4s var(--ease);
+    /* Sostituisci con la tua immagine, es: assets/storia/origini.jpg */
+  }
+  .story.in-view .media img{transform:scale(1);}
+
+  .story .text{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    padding:7vw 6vw;
+  }
+  .story .num-mark{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1rem;
+    color:var(--gold);
+    margin-bottom:6px;
+    letter-spacing:.05em;
+  }
+  .story .text h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.8rem);
+    font-style:italic;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .story .text .box{
+    margin-top:20px;
+    padding:32px 30px;
+    background:var(--ivory-2);
+    border-left:2px solid var(--gold);
+    max-width:440px;
+  }
+  .story.reverse .text .box{
+    border-left:none;
+    border-right:2px solid var(--gold);
+  }
+  .story .text .box p{
+    font-size:.98rem;
+    line-height:1.9;
+    color:var(--umber);
+    letter-spacing:.01em;
+  }
+
+  @media (max-width:860px){
+    .story{grid-template-columns:1fr;min-height:auto;}
+    .story .media{height:52vh;order:1 !important;}
+    .story .text{order:2 !important;padding:60px 8vw;}
+    .story.reverse .text .box{border-right:none;border-left:2px solid var(--gold);}
+  }
+
+  /* ---------------- CITAZIONE CENTRALE ---------------- */
+  .quote-block{
+    text-align:center;
+    padding:130px 8vw;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .quote-block p{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.5rem, 3.2vw, 2.4rem);
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .quote-block .signature{
+    margin-top:26px;
+    font-family:'Jost',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ---------------- VALORI (3 box) ---------------- */
+  .values{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:var(--gold-soft);
+    margin:0 6vw 140px;
+  }
+  .values .value{
+    background:var(--ivory);
+    padding:56px 40px;
+    text-align:center;
+  }
+  .values .value .num-mark{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:1.1rem;
+    margin-bottom:14px;
+    display:block;
+  }
+  .values .value h3{
+    font-size:1.5rem;
+    font-style:italic;
+    margin-bottom:14px;
+  }
+  .values .value p{
+    font-size:.9rem;
+    line-height:1.85;
+    color:var(--umber);
+  }
+  @media (max-width:860px){
+    .values{grid-template-columns:1fr;}
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  .black-section{
+    background:var(--ink);
+    color:rgba(255,255,255,.6);
+    text-align:center;
+    padding:60px 20px;
+  }
+  .black-section img{height:34px;margin:0 auto 18px;}
+  .black-section .fine{
+    font-size:.68rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="home.html">
+    <img class="logo-mark" src="logo bianco.png" alt="wild elegance — Torna alla home">
+  </a>
+  <nav class="links" id="navLinks">
+    <a href="shop.html">Shop</a>
+    <a href="chisiamo.html" class="current">Chi siamo</a>
+    <a href="contatti.html">Contatti</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Apri menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============= INTESTAZIONE ============= -->
+<section class="page-banner reveal">
+  <p class="eyebrow">Chi siamo</p>
+  <h1>Una storia scritta in note olfattive</h1>
+  <span class="sillage"></span>
+  <p class="sub">"Siamo nati per dare un corpo all'invisibile. Crediamo che l'eleganza non debba solo essere respirata, ma indossata come una seconda pelle. Ogni nostra creazione nasce come un'architettura liquida – un profumo che evoca atmosfere profonde – per poi solidificarsi in una sintesi tattile: una crema densa e sensoriale che fissa quella visione sul corpo."</p>
+</section>
+
+<!-- ============= SEZIONE 1 — ORIGINI ============= -->
+<section class="story reveal" id="origini">
+  <div class="media">
+    <img src="serpente a milano.png" alt="Le origini del brand">
+  </div>
+  <div class="text">
+    <span class="num-mark">01 — Le origini</span>
+    <h2>L'ALCHIMIA DEL 1990</h2>
+    <span class="sillage left"></span>
+    <div class="box">
+      <p>Il nostro cammino affonda le radici nel 1900, in un'epoca in cui Milano stava ridefinendo il suo volto tra l'eleganza Liberty e l'ascesa industriale. La nostra maison nacque in un piccolo laboratorio artigianale nei pressi di quella che sarebbe diventata la cattedrale dello stile milanese: la Galleria Vittorio Emanuele II. Sin dai primi anni, l'obiettivo non era la produzione di massa, ma la ricerca dell'esclusività assoluta. Fondando il nostro studio su una visione che univa la precisione ingegneristica dell'architettura milanese all'istinto primordiale della natura, abbiamo trasformato l'arte profumiera in un'architettura liquida, dedicata a chi desiderava imprimere la propria presenza nello spazio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SEZIONE 2 — FILOSOFIA ============= -->
+<section class="story reverse reveal" id="filosofia">
+  <div class="media">
+    <img src="Screenshot 2026-07-01 alle 17.59.27.png" alt="La filosofia del brand">
+  </div>
+  <div class="text">
+    <span class="num-mark">02 — La filosofia</span>
+    <h2>LASCIATI TRASCINARE</h2>
+    <span class="sillage left"></span>
+    <div class="box">
+      <p>La creazione delle nostre fragranze nasce da una domanda fondamentale: "Come si intrappola l'effimero?". La nostra filosofia si fonda sulla sinestesia, l'idea che l'olfatto e il tatto siano inseparabili. Ogni profumo non è concepito come un'entità isolata, ma come il primo atto di un rituale sensoriale. L'ideazione parte sempre da una visione estetica — un pattern animale, una texture tattile — che viene tradotta in note olfattive. Il profumo diventa dunque la proiezione volatile di un'idea, mentre la sua crema corpo ne rappresenta la materializzazione solida. Creare un profumo per noi significa progettare un ponte tra il mondo dell'invisibile e quello del tangibile, garantendo che l'eleganza non sia solo respirata, ma indossata come una seconda pelle.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SEZIONE 3 — MATERIE PRIME ============= -->
+<section class="story reveal" id="materie">
+  <div class="media">
+    <img src="tigre.png" alt="Le materie prime selezionate">
+  </div>
+  <div class="text">
+    <span class="num-mark">03 — Le materie prime</span>
+    <h2>L'ESSENZA DELLA NATURA</h2>
+    <span class="sillage left"></span>
+    <div class="box">
+      <p>La nostra collezione è il risultato di una selezione rigorosa e poetica di materie prime. Ogni fragranza è costruita attorno a pilastri olfattivi che raccontano storie di luoghi lontani e istinti primordiali:
+        Spezie ed Essenze Indomite: Come il Pepe Nero e la Vaniglia del Madagascar, scelti per la loro capacità di evocare un'eleganza graffiante.
+        Botaniche Ipnotiche: Il Vetiver crudo e le foglie di bambù, che portano l'oscurità umida della giungla equatoriale nel cuore di Milano.
+        Resine e Legni Preziosi: L'Ambra grigia, il Legno di Sandalo e l'Oud del Laos, ingredienti scelti per la loro capacità di infondere un calore ancestrale e una profondità materica.
+        Note Astratte: Muschi freddi, note ozoniche e accordi metallici, utilizzati per creare contrasti contemporanei, affilati e minimalisti, capaci di definire un'eleganza glaciale.
+       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CITAZIONE ============= -->
+<section class="quote-block reveal">
+  <p>"Un profumo non si spiega. Si riconosce, come un ricordo che non si sapeva di avere."</p>
+  <p class="signature">— Fondatrice, wilde elegance — </p>
+</section>
+
+<!-- ============= SEZIONE 4 — L'ATELIER OGGI ============= -->
+<section class="story reverse reveal" id="oggi">
+  <div class="media">
+    <img src="pantera nera a macchie.png" alt="L'atelier oggi">
+  </div>
+  <div class="text">
+    <span class="num-mark">04 — Oggi</span>
+    <h2>L'IDEAZIONE</h2>
+    <span class="sillage left"></span>
+    <div class="box">
+      <p>Oggi, il concetto di WILD ELEGANCE si evolve, mantenendo vivo lo spirito pionieristico delle origini. L'idea alla base della nuova collezione nasce dalla volontà di superare i limiti della profumeria tradizionale. Abbiamo voluto rispondere all'esigenza di una generazione che cerca esperienze immersive e totalizzanti. La nostra attuale ideazione si concentra sulla "sintesi": non ci limitiamo a vendere un'essenza, ma offriamo un'esperienza completa in cui il design del packaging — caratterizzato da contrasti tra istinto animale e rigore geometrico — si fonde con la sostanza del prodotto. Ogni nostra creazione oggi è pensata per essere un'architettura liquida che si solidifica sulla pelle, un atto di ribellione contro l'effimero che trasforma la bellezza in una presenza fisica e duratura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============= VALORI ============= -->
+<section class="values reveal">
+  <div class="value">
+    <span class="num-mark">Artigianalità</span>
+    <h3>Fatto a mano</h3>
+    <p>Ogni flacone viene composto e confezionato manualmente nel nostro laboratorio, senza catene di montaggio.</p>
+  </div>
+  <div class="value">
+    <span class="num-mark">Rarità</span>
+    <h3>Edizioni limitate</h3>
+    <p>Produciamo in piccoli lotti per garantire coerenza e qualità in ogni singola fase di lavorazione.</p>
+  </div>
+  <div class="value">
+    <span class="num-mark">Origine</span>
+    <h3>Materie prime tracciate</h3>
+    <p>Sappiamo sempre da dove arriva ogni essenza: un rapporto diretto con chi la coltiva o la estrae.</p>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="black-section">
+  <img src="logo bianco.png" alt="wild elegance">
+  <p class="fine">© 2026 wilde elegance — Tutti i diritti riservati</p>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.2});
+
+  document.querySelectorAll('.reveal, .story').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
